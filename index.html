@@ -43,7 +43,7 @@
             opacity: 0.5;
         }
 
-        /* 레이아웃 구성 */
+        /* 레이아웃 구성 - 모바일 대응 */
         nav, aside {
             width: 280px;
             background: var(--panel-bg);
@@ -51,6 +51,7 @@
             padding: 30px 20px;
             overflow-y: auto;
             z-index: 10;
+            flex-shrink: 0;
         }
         aside { border-right: none; border-left: 1px solid var(--border-color); }
 
@@ -60,6 +61,19 @@
             overflow-y: auto;
             background: radial-gradient(circle at center, #151515 0%, #0a0a0a 100%);
             position: relative;
+        }
+
+        /* 모바일 미디어 쿼리 */
+        @media (max-width: 1024px) {
+            body { flex-direction: column; overflow-y: auto; height: auto; }
+            nav, aside { width: 100%; height: auto; border: none; }
+            nav { border-bottom: 1px solid var(--border-color); }
+            aside { border-top: 1px solid var(--border-color); padding-bottom: 50px; }
+            main { padding: 40px 20px; overflow-y: visible; }
+            .detail-body { flex-direction: column; align-items: center; }
+            .detail-photo { width: 100% !important; max-width: 300px; height: 420px !important; }
+            .detail-info { padding: 25px !important; width: 100%; }
+            h1 { font-size: 1.8rem; }
         }
 
         /* 로고 및 메뉴 */
@@ -113,7 +127,6 @@
         }
         .rank-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; }
         .rank-card { background: #151515; padding: 15px; border-left: 3px solid #333; transition: 0.3s; }
-        .rank-card:hover { background: #1a1a1a; }
         .rank-card h5 { margin: 0 0 10px 0; font-size: 0.85rem; font-weight: 700; }
         .rank-card ul { margin: 0; padding-left: 15px; color: #999; font-size: 0.75rem; line-height: 1.6; list-style-type: square; }
 
@@ -150,8 +163,8 @@
 </head>
 <body>
 
-<div id="prologue" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 9999; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 40px; font-family: 'Courier New', monospace;">
-    <div id="boot-text" style="width: 100%; max-width: 800px; color: #00ff00; font-size: 1rem; line-height: 1.6;"></div>
+<div id="prologue" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 9999; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px; font-family: 'Courier New', monospace;">
+    <div id="boot-text" style="width: 100%; max-width: 800px; color: #00ff00; font-size: 1rem; line-height: 1.6; word-break: break-all;"></div>
     <button id="access-btn" onclick="startTerminal()" style="display: none; margin-top: 30px; background: transparent; border: 1px solid #ff3131; color: #ff3131; padding: 10px 30px; cursor: pointer; font-weight: bold; letter-spacing: 2px;">ACCESS TERMINAL</button>
 </div>
 
@@ -213,32 +226,20 @@
             <div class="card" onclick="viewAgent('서신애', '일반급', '제령국 작전 3과', '배속요원', '순간 미래 예지', '역날검', 'https://raw.githubusercontent.com/kimnari99/yerin/refs/heads/main/KakaoTalk_20260218_222624738_04.png', 'je-ryeong')"><h4>서신애</h4><p style="font-size:0.8rem; color:#666">일반급</p></div>
         </div>
 
-    <div class="division-title">작전 4과</div>
-    <div class="card-grid">
-        <div class="card" onclick="viewAgent('카와구치 미사키', '관리급', '제령국 작전 4과', '과장(1과 겸임)', '기밀', '이중탄환 특제권총', 'https://raw.githubusercontent.com/kimnari99/misaki/refs/heads/main/KakaoTalk_20260218_222624738_05.png', 'je-ryeong')">
-            <h4>카와구치 미사키</h4><p style="font-size:0.8rem; color:#666">관리급</p>
+        <div class="division-title">작전 4과</div>
+        <div class="card-grid">
+            <div class="card" onclick="viewAgent('카와구치 미사키', '관리급', '제령국 작전 4과', '과장(1과 겸임)', '기밀', '이중탄환 특제권총', 'https://raw.githubusercontent.com/kimnari99/misaki/refs/heads/main/KakaoTalk_20260218_222624738_05.png', 'je-ryeong')"><h4>카와구치 미사키</h4><p style="font-size:0.8rem; color:#666">관리급</p></div>
+            <div class="card" onclick="viewAgent('황보경', '선임급', '제령국 작전 4과', '배속요원', '나가(주령) 소환 및 제어', '무', 'https://raw.githubusercontent.com/kimnari99/bogyungr/refs/heads/main/KakaoTalk_20260224_175042024_03%20(2).jpg', 'je-ryeong')"><h4>황보경</h4><p style="font-size:0.8rem; color:#666">선임급</p></div>
+            <div class="card" onclick="viewAgent('카일 브라이어', '일반급', '제령국 작전 4과', '배속요원', '혈액 신체강화', '거대 대낫', 'https://raw.githubusercontent.com/kimnari99/kail/refs/heads/main/KakaoTalk_20260224_175042024_02.png', 'je-ryeong')"><h4>카일 브라이어</h4><p style="font-size:0.8rem; color:#666">선임급</p></div>
         </div>
-        <div class="card" onclick="viewAgent('황보경', '선임급', '제령국 작전 4과', '배속요원', '나가(주령) 소환 및 제어', '무', 'https://raw.githubusercontent.com/kimnari99/bogyungr/refs/heads/main/KakaoTalk_20260224_175042024_03%20(2).jpg', 'je-ryeong')">
-            <h4>황보경</h4><p style="font-size:0.8rem; color:#666">선임급</p>
-        </div>
-        <div class="card" onclick="viewAgent('카일 브라이어', '일반급', '제령국 작전 4과', '배속요원', '혈액 신체강화', '거대 대낫', 'https://raw.githubusercontent.com/kimnari99/kail/refs/heads/main/KakaoTalk_20260224_175042024_02.png', 'je-ryeong')">
-            <h4>카일 브라이어</h4><p style="font-size:0.8rem; color:#666">선임급</p>
-        </div>
-    </div>
 
-    <div class="division-title">계약직</div>
-    <div class="card-grid">
-        <div class="card" onclick="viewAgent('야차', '해당사항 없음', '제령국 관리 담당', '계약직', '신체강화', '철퇴', 'https://raw.githubusercontent.com/kimnari99/yachar/refs/heads/main/from-PixAI-1983055484553125655-2.png', 'je-ryeong')">
-            <h4>야차</h4><p style="font-size:0.8rem; color:#888">관찰 대상</p>
-        </div>
-        <div class="card" onclick="viewAgent('블러디아', '해당사항 없음', '제령국 관리 담당', '계약직', '촉수 제어 및 흡혈', '생체 촉수', 'https://raw.githubusercontent.com/kimnari99/bludyia/refs/heads/main/from-PixAI-1983059990217377698-0.png', 'je-ryeong')">
-            <h4>블러디아</h4><p style="font-size:0.8rem; color:#888">관찰 대상</p>
-        </div>
-        <div class="card" onclick="viewAgent('무영', '해당사항 없음', '제령국 관리 담당', '계약직', '그림자 은신', '권총(소음기 부착)', 'https://raw.githubusercontent.com/kimnari99/muyungr/refs/heads/main/from-PixAI-1983070830321052156-0.png', 'je-ryeong')">
-            <h4>무영</h4><p style="font-size:0.8rem; color:#888">관찰 대상</p>
+        <div class="division-title">계약직</div>
+        <div class="card-grid">
+            <div class="card" onclick="viewAgent('야차', '해당사항 없음', '제령국 관리 담당', '계약직', '신체강화', '철퇴', 'https://raw.githubusercontent.com/kimnari99/yachar/refs/heads/main/from-PixAI-1983055484553125655-2.png', 'je-ryeong')"><h4>야차</h4><p style="font-size:0.8rem; color:#888">관찰 대상</p></div>
+            <div class="card" onclick="viewAgent('블러디아', '해당사항 없음', '제령국 관리 담당', '계약직', '촉수 제어 및 흡혈', '생체 촉수', 'https://raw.githubusercontent.com/kimnari99/bludyia/refs/heads/main/from-PixAI-1983059990217377698-0.png', 'je-ryeong')"><h4>블러디아</h4><p style="font-size:0.8rem; color:#888">관찰 대상</p></div>
+            <div class="card" onclick="viewAgent('무영', '해당사항 없음', '제령국 관리 담당', '계약직', '그림자 은신', '권총(소음기 부착)', 'https://raw.githubusercontent.com/kimnari99/muyungr/refs/heads/main/from-PixAI-1983070830321052156-0.png', 'je-ryeong')"><h4>무영</h4><p style="font-size:0.8rem; color:#888">관찰 대상</p></div>
         </div>
     </div>
-</div>
 
     <div id="bo-wi" class="section-content">
         <h1>Security & Protection Bureau</h1>
@@ -271,7 +272,6 @@
 </aside>
 
 <script>
-    // 부팅 시뮬레이션
     const lines = [
         "CONNECTING TO SRS CENTRAL SERVER...",
         "AUTHENTICATING USER: [INTERNAL ADVISOR]",
@@ -300,7 +300,6 @@
     }
     window.onload = typeLine;
 
-    // 섹션 관리 변수
     let lastSection = 'je-ryeong';
 
     function showSection(id) {
@@ -308,19 +307,20 @@
         const target = document.getElementById(id);
         if(target) target.classList.add('active');
         if(id !== 'agent-detail') lastSection = id;
+        
+        // 모바일에서 메뉴 선택 시 콘텐츠로 자동 스크롤
+        if(window.innerWidth <= 1024 && id !== 'agent-detail') {
+            window.scrollTo({ top: document.querySelector('nav').offsetHeight, behavior: 'smooth' });
+        }
     }
 
-    function goBack() {
-        showSection(lastSection);
-    }
+    function goBack() { showSection(lastSection); }
     
-    // 에이전트 상세 보기
     function viewAgent(name, rank, dept, pos, ability, weapon, imgUrl, fromSection) {
         lastSection = fromSection;
         showSection('agent-detail');
         document.getElementById('det-name').innerText = name;
         document.getElementById('det-dept-top').innerText = dept + " | " + pos;
-        
         document.getElementById('det-info-box').innerHTML = `
             <p><strong>계급:</strong> <span>${rank}</span></p>
             <p><strong>소속:</strong> <span>${dept}</span></p>
@@ -328,18 +328,13 @@
             <p><strong>능력:</strong> <span>${ability}</span></p>
             <p><strong>무기:</strong> <span>${weapon}</span></p>
         `;
-
         const photo = document.getElementById('det-photo');
-        if(imgUrl) {
-            photo.style.backgroundImage = `url('${imgUrl}')`;
-            photo.style.display = 'block';
-        } else { photo.style.display = 'none'; }
+        if(imgUrl) { photo.style.backgroundImage = `url('${imgUrl}')`; photo.style.display = 'block'; } 
+        else { photo.style.display = 'none'; }
     }
 
-    // 주령(Threat) 상세 보기
     function jr(name, rank, desc, imgUrl) {
         showSection('agent-detail');
-        
         let colorClass = "";
         if (rank.includes("Red")) colorClass = "ss";
         else if (rank.includes("Pink")) colorClass = "s";
@@ -350,21 +345,16 @@
 
         document.getElementById('det-name').innerHTML = `<span class="${colorClass}">${rank} THREAT:</span> ${name}`;
         document.getElementById('det-dept-top').innerText = "IDENTIFIED SUPERNATURAL ENTITY";
-        
         document.getElementById('det-info-box').innerHTML = `
             <p><strong>위험 등급:</strong> <span class="${colorClass}" style="font-weight:bold;">${rank}</span></p>
             <p><strong>설명:</strong> <span>${desc}</span></p>
             <p style="border:none; color:#666; font-size:0.8rem; margin-top:20px;">해당 개체 조우 시 즉시 교전을 중지하고 제령국에 보고하십시오</p>
         `;
-
         const photo = document.getElementById('det-photo');
-        if(imgUrl) {
-            photo.style.backgroundImage = `url('${imgUrl}')`;
-            photo.style.display = 'block';
-        } else { photo.style.display = 'none'; }
+        if(imgUrl) { photo.style.backgroundImage = `url('${imgUrl}')`; photo.style.display = 'block'; } 
+        else { photo.style.display = 'none'; }
     }
 </script>
 
 </body>
-
 </html>
